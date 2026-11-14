@@ -41,16 +41,16 @@ describe('Ambient', () => {
       });
     });
 
-    it('draws the point wave on the professional session', () => {
+    it('flies the ravens on the professional session', () => {
       const { container } = render(<Ambient theme="professional" />);
-      expect(container.querySelector('canvas.point-wave')).toBeInTheDocument();
+      expect(container.querySelector('canvas.raven-flock')).toBeInTheDocument();
       expect(screen.queryByRole('complementary', { name: 'Now playing' })).not.toBeInTheDocument();
     });
 
     it('plays the song on the personal session', () => {
       const { container } = render(<Ambient theme="personal" />);
       expect(screen.getByRole('complementary', { name: 'Now playing' })).toBeInTheDocument();
-      expect(container.querySelector('canvas.point-wave')).not.toBeInTheDocument();
+      expect(container.querySelector('canvas.raven-flock')).not.toBeInTheDocument();
     });
 
     it('stays out of a window with no room beside the column', () => {

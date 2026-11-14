@@ -13,7 +13,7 @@
     right: 0;
     bottom: 0;
     z-index: 1;
-    /* The canvases never take the pointer — the wave reads it from the
+    /* The canvases never take the pointer — the ravens read it from the
        window — so nothing here can block a click or a text selection.
        Controls opt back in. */
     pointer-events: none;
