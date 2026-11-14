@@ -40,7 +40,7 @@ Body copy on the dark side is `#ededed`, **not** `#fff` — pure white body text
 #### Type — one family, one width axis
 
 - **Archivo** (`@fontsource-variable/archivo/wdth.css`, family name `Archivo Variable`) carries display, UI and body. The `wdth` axis is the personality: `--wide` (112%) for the name, `--normal` elsewhere. Deliberately not Inter or Geist.
-- **IBM Plex Mono** 400 appears in **the boot log and the shortcut panel's key column, nothing else**. A boot log is genuinely monospaced content; mono as a decorative label face is not.
+- **IBM Plex Mono** 400 appears in **the boot log, the shortcut panel's key column and the ravens in the ambient panel, nothing else**. A boot log and ASCII art are genuinely monospaced content; mono as a decorative label face is not.
 
 Scale is a 1.25 modular off a 17px body (`--fs-micro` … `--fs-h1`); only `--fs-h1` uses `clamp()`. Measure is capped at **66ch** (`--measure`).
 
@@ -58,7 +58,7 @@ Scale is a 1.25 modular off a 17px body (`--fs-micro` … `--fs-h1`); only `--fs
 1. **Boot** (~2.2s, once per browser session, any key or click skips).
 2. **Session switch** (300ms) — the same inversion wipe as the boot hand-off.
 3. **State feedback** — rail cursor, skills disclosure, copy confirmation, focus rings.
-4. **The ambient panel** — the point wave (professional) and the audio ring while the song plays (personal). It lives beside the column, never over it, and answers only to the pointer or the music.
+4. **The ambient panel** — the ravens (professional) and the audio ring while the song plays (personal). It lives beside the column, never over it, and answers only to the pointer or the music.
 
 Nothing animates on scroll. There are no `whileInView` reveals; `framer-motion` is not a dependency any more.
 
@@ -106,11 +106,15 @@ Z-index stack: content → `.ambient` (1) → `.rail` (90) → `.bar` (100) → 
 
 ### The ambient panel
 
-`Ambient.js` fills the empty right-hand side of a desktop window: `PointWave` on the professional session, `AudioRing` on the personal one. Both are hand-written `<canvas>` 2D, with no 3D or audio library, and both are made of dots, so the two sessions still read as one design.
+`Ambient.js` fills the empty right-hand side of a desktop window: `RavenFlock` on the professional session, `AudioRing` on the personal one. Both are hand-written `<canvas>` 2D, with no 3D or audio library, and both are built from small repeated marks in the session's ink (characters, dots), so the two sessions still read as one design.
 
 - **Desktop only, gated in script.** `(min-width: 1040px) and (hover: hover)` plus at least 300px of room beside the column (a 1280px window qualifies, 1200px does not). A CSS-hidden panel would still mount its canvas and fetch its audio; this one renders `null` instead. No `matchMedia` (jsdom) also means `null`.
-- **Placement is measured.** The panel is `position: fixed` from the bar to the bottom of the window, starting at `#main`'s right edge. The name overhangs that edge, so its painted extent (a `Range` over `.overview-name`) is passed to `PointWave` as `clearX`/`clearY`, and the sheet thins out of that corner. The ring is round and centred, so it clears the name on its own.
-- **`PointWave`.** A dot grid on a plane under a fixed perspective camera; each dot's screen x and depth scale are computed once per size, so a frame is one height sum per dot. The pointer, read from `window` because the canvas is `pointer-events: none`, feeds a damped wave equation on the same grid at a fixed 60Hz step. Moving drags a wake; resting raises a soft swell. Reduced motion gets one still frame.
+- **Placement is measured.** The panel is `position: fixed` from the bar to the bottom of the window, starting at `#main`'s right edge. The name overhangs that edge, so its painted extent (a `Range` over `.overview-name`) is passed to `RavenFlock` as `clearX`/`clearY`, and the birds fade out of that corner. The ring is round and centred, so it clears the name on its own.
+- **`RavenFlock`.** Ravens seen from above, set in ASCII, drifting across the panel. The technique is the one from the ASCII Animals new-tab extension (MIT): an animal is a function, not a bitmap. `ravenInk(u, v, f)` in `ravens.js` says how much ink a point in the bird's own coordinates carries (`f` is how far open the wings are), the renderer asks once per 8px character cell, and the ink picks a glyph from `RAMP` (`.:-=+*%#@`). The raven is our own sprite: heavy beak, thick neck, fingered primaries, wedge tail. Every cell is a character because there is no hue to tint solid cells with; depth is alpha.
+  - **Settings are hard-coded** in the frozen `SETTINGS` object in `ravens.js` (cell size, count, size, depth, speed, direction, spread, sway, trails, blur birds, click reach, startle strength). There is no settings UI and nothing is read from storage.
+  - **Foreground blur:** a second canvas (`.raven-bokeh`) holds `SETTINGS.bokeh` oversized ravens drawn as solid cells and blurred in `RavenFlock.css`. `.raven-field` clips them so the blur cannot smear over the column.
+  - **Pointer:** read from `window`, because the canvas is `pointer-events: none`. Birds steer away from a nearby pointer. A click **on a raven** (`ravenAt`) scatters the whole flock from that spot (`tapFlock`) and leaves a ripple; a click on empty space does nothing. The blurred birds are not clickable.
+  - Reduced motion gets one still frame and no listeners.
 - **`AudioRing`.** The song is played through Web Audio: `MediaElementSource → Analyser → Gain → destination`, built inside the first Play press, because browsers only start audio from a gesture. Volume is applied after the analyser, so the ring shows the music, not the slider. The spectrum is 64 log-spaced bands (32Hz–16kHz), mirrored: bass at twelve o'clock, treble at six. The analyser's dB range (−90 to −15) was calibrated against the actual track, so a sustained 808 isn't pinned at full. `preload="none"`, so a song file loads only on Play. Leaving the personal session pauses and closes it. Volume persists to `localStorage('ambient-volume')`.
 - **The playlist.** `TRACKS` in `AudioRing.js` lists the files in `public/songs/`, with ids 1…n in play order. To add a song, drop the mp3 in `public/songs/` and append an entry with the next id and an `explicit` flag.
   - **Explicit songs** (`explicit: true`, currently the two Nine Vicious tracks) get the red "E" box in the list, with "Explicit" as screen-reader text. They are never the song a visit opens on.
@@ -154,6 +158,7 @@ Contracts the tests rely on:
 - `Projects` renders 6 external links (5 source + 1 live).
 - `Hobbies` renders all six as `h3`, Rock Climbing first, with exactly 2 outbound links. **There is no carousel** — it hid five of six entries behind an arrow.
 - `Home.test.js` mocks `Rail` as two buttons exposing `onSwitch`.
+- `ravens.test.js` tests the sprite and flock as plain numbers and strings (`spriteRows()` renders the raven as text). `RavenFlock.test.js` swaps in a recording 2D context and a hand-run `requestAnimationFrame` queue; it relies on the `canvas.raven-flock` / `canvas.raven-bokeh` class names, as does `Ambient.test.js`.
 - `Ambient` and `AudioRing` tests stub `matchMedia`, `clientWidth`, `HTMLCanvasElement.prototype.getContext` (→ `null`) and `HTMLMediaElement.prototype.play/pause` with **plain functions**. CRA's `resetMocks` wipes `jest.fn` implementations before each test. The player keeps the `Play`/`Pause`/`Previous song`/`Next song` button labels, the `Volume` slider label and the `Songs` listbox label that the tests match; `TRACKS` is exported for them.
 
 ### Key files
@@ -167,4 +172,5 @@ Contracts the tests rely on:
 - `src/Components/Overview.js` — the nameplate and the per-session introduction
 - `src/Components/ui/Section.js` — the shared section header
 - `src/Components/Ambient.js` — the right-hand panel: desktop gate, measured placement, which visual per session
-- `src/Components/PointWave.js` / `AudioRing.js` — the two canvases; `ui/canvas.js` holds their shared helpers
+- `src/Components/RavenFlock.js` / `AudioRing.js` — the two canvases; `ui/canvas.js` holds their shared helpers
+- `src/Components/ravens.js` — the raven sprite, the hard-coded `SETTINGS`, and the flock simulation (no canvas, fully unit-tested)
