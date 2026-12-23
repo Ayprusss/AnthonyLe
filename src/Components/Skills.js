@@ -23,7 +23,7 @@ const groups = [
         more: ['Entity Framework', 'Supabase', 'PostGIS', 'MapLibre GL', 'Axios', 'MVC'],
     },
     {
-        title: 'Infrastructure and tooling',
+        title: 'Infrastructure',
         main: ['Git', 'Docker', 'Kubernetes', 'CI/CD', 'AWS'],
         more: ['Jenkins', 'Azure', 'Firebase', 'Linux', 'Maven', 'Postman', 'Jasmine', 'Karma', 'JIRA', 'Agile'],
     },
@@ -34,6 +34,9 @@ const groups = [
     },
 ];
 
+// One definition list on the timeline's two columns: the group name
+// where the dates sit in Experience, the names beside it. The same left
+// edges run down the whole page.
 const Skills = () => {
     const [showAll, setShowAll] = useState(false);
     const tail = groups.reduce((n, g) => n + g.more.length, 0);
@@ -42,32 +45,33 @@ const Skills = () => {
         <>
             <Section
                 title="Skills."
-                lead="Grouped by what I reach for first, not by everything I have touched."
+                lead="What I reach for first. The rest is one click away."
             />
 
-            <div className="records skills">
+            <dl className="skills" id="skills-list">
                 {groups.map(({ title, main, more }) => (
-                    <div className="record skill-group" key={title}>
-                        <h3 className="skill-title">{title}</h3>
-                        <p className="skill-list">
+                    <div className="skill-group" key={title}>
+                        <dt className="skill-title">{title}</dt>
+                        <dd className="skill-list">
                             {main.map((item) => (
                                 <span className="skill-item" key={item}>{item}</span>
                             ))}
                             {showAll && more.map((item) => (
                                 <span className="skill-item is-tail" key={item}>{item}</span>
                             ))}
-                        </p>
+                        </dd>
                     </div>
                 ))}
-            </div>
+            </dl>
 
             <button
                 type="button"
                 className="btn btn-secondary skills-toggle"
                 onClick={() => setShowAll((v) => !v)}
                 aria-expanded={showAll}
+                aria-controls="skills-list"
             >
-                {showAll ? 'Show fewer' : `Show all ${tail} more`}
+                {showAll ? 'Show fewer' : `Show ${tail} more`}
             </button>
         </>
     );

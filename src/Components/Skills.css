@@ -1,16 +1,28 @@
-/* Skills — a title and a run of names per group. */
+/* Skills — a group name in the side column, the names beside it. */
+
+.skills {
+    display: grid;
+    gap: var(--s6);
+}
+
+.skill-group {
+    display: grid;
+    grid-template-columns: var(--side) minmax(0, 1fr);
+    column-gap: var(--s6);
+    align-items: baseline;
+}
 
 .skill-title {
     font-size: var(--fs-small);
     font-weight: 600;
     color: var(--mute);
-    margin-bottom: var(--s3);
 }
 
 .skill-list {
+    margin: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--s2) var(--s4);
+    gap: var(--s2) var(--s5);
     font-size: var(--fs-body);
     color: var(--ink-max);
 }
@@ -20,4 +32,10 @@
    preserve. */
 .skill-item.is-tail { color: var(--mute); }
 
-.skills-toggle { margin-top: var(--s6); }
+.skills-toggle { margin-top: var(--s7); }
+
+@media (max-width: 640px) {
+    .skills { gap: var(--s5); }
+    .skill-group { display: block; }
+    .skill-title { margin-bottom: var(--s2); }
+}
