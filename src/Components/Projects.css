@@ -1,18 +1,35 @@
-/* Projects — the only thing here that is not shared record chrome is
-   the technology run underneath each entry. */
+/* ═══════════════════════════════════════════════════════════════════
+   Projects — the signature section.
 
-.proj-tech {
-    margin-top: var(--s4);
+   On a desktop the ambient panel draws each project large while you
+   read it, so the record is text alone. Everywhere else the drawing
+   sits above the words in a 16:9 frame.
+   ═══════════════════════════════════════════════════════════════════ */
+
+.projects { gap: var(--s8); }
+
+.proj-figure { margin-bottom: var(--s5); }
+
+.proj-tech { margin-top: var(--s4); }
+
+.proj-links { margin-top: var(--s3); }
+
+/* Desktop with the panel: give each record the height the panel needs
+   to settle on its drawing before the next one arrives. */
+@media (min-width: 1200px) and (hover: hover) {
+    .proj-figure { display: none; }
+
+    .project {
+        min-height: 34vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .projects { gap: var(--s5); }
 }
 
-/* Each technology carries a hairline underneath rather than sitting in
-   a pill. It marks where one name ends and the next begins without
-   building eight little boxes to do it. */
-.proj-tech span {
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 1px;
-}
-
-.proj-links {
-    margin-top: var(--s4);
+@media (max-width: 640px) {
+    .projects { gap: var(--s7); }
+    .proj-figure { margin-bottom: var(--s4); }
 }

@@ -1,43 +1,58 @@
 import React from 'react';
 import { Section } from './ui/Section';
+import Halftone from './ui/Halftone';
 import './Projects.css';
 
-const projects = [
+// Each project is one sentence on what it does, at most five tools, and
+// where to see it. Each also has a figure (ui/figures.js): on a desktop
+// the ambient panel draws the project you are reading, large, beside
+// the column; everywhere else the same drawing sits in the record.
+export const projects = [
     {
+        id: 'gladius',
         title: 'Gladius',
         description:
-            'A multi-agent AI pipeline utilizing three different instances of the Claude Code CLI. Orchestrates complex tasks through planning, execution, and review phases with an interactive REPL.',
-        tech: ['Python', 'Claude Code', 'Pydantic'],
+            'A multi-agent AI pipeline: three Claude Code agents plan, implement and review a Jira ticket, handing off in validated JSON.',
+        tech: ['Python', 'Claude Code', 'Pydantic', 'MCP'],
         github: 'https://github.com/Ayprusss/Gladius',
+        note: 'Drawing of a ticket passing a planner, an implementer and a reviewer',
     },
     {
+        id: 'crux',
         title: 'Crux',
-        description: 'A full-stack web application that serves as a comprehensive climbing map platform, allowing users to discover, share, and manage climbing locations worldwide.',
-        tech: ['Next.js', 'Tailwind CSS', 'MapLibre GL', 'Supabase', 'PostGIS', 'TypeScript', 'HTML'],
+        description:
+            'A community map of climbing spots, seeded from OpenStreetMap, where climbers add crags and moderators approve them.',
+        tech: ['Next.js', 'TypeScript', 'MapLibre GL', 'PostGIS', 'Supabase'],
         github: 'https://github.com/Ayprusss/crux',
+        note: 'Drawing of a contour map with clustered climbing spots and a pin',
     },
     {
+        id: 'dejavu',
         title: 'dejavu',
         description:
-            'A full webstore project mocking "Vuja De" — a complete e-commerce experience with a dedicated backend and frontend, featuring product browsing, and a modern storefront UI.',
-        tech: ['JavaScript', 'CSS', 'HTML', 'Express', 'Supabase', 'Vite.js', 'Stripe'],
+            'A full webstore mocking "Vuja De": checkout through Stripe, and deploys that roll themselves back on a failed smoke test.',
+        tech: ['Vite.js', 'Express', 'Supabase', 'Stripe'],
         github: 'https://github.com/Ayprusss/dejavu',
+        note: 'Drawing of a storefront with a grid of six products',
     },
     {
+        id: 'nine-vicious',
         title: 'Nine Vicious Detector',
-        description: 'A real-time computer vision app detecting two of underground rapper Nine Vicious\'s famous hand signs from a live webcam feed using a custom-trained YOLOv7n model, opening up a corresponding youtube music video per sign.',
-        // 'OpenCV' appeared twice in this list; the duplicate is dropped
-        // so the tech names can key off themselves.
-        tech: ['Python', 'yaml', 'OpenCV', 'Ultralytics - YOLOv8n', 'Roboflow', 'Pytorch-ROCm 7.2.1', 'MediaPipe', 'stdlib webbrowser'],
+        description:
+            'Spots two of rapper Nine Vicious’s hand signs on a live webcam with a custom-trained YOLO model, then opens the matching music video.',
+        tech: ['Python', 'Ultralytics YOLOv8n', 'OpenCV', 'MediaPipe', 'Roboflow'],
         github: 'https://github.com/Ayprusss/9-vicious-detector',
+        note: 'Drawing of a webcam frame with a hand sign inside a detection box',
     },
     {
-        title: '"PPPTAILORINGCOURIER"',
+        id: 'ppp',
+        title: 'PPP Tailoring Courier',
         description:
-            'A UI-focused webstore mock built for SEG 3125, featuring a tailoring courier service interface with an integrated chatbot, responsive design, and a polished user experience.',
-        tech: ['JavaScript', 'CSS', 'HTML', 'React'],
+            'A UI-focused storefront for a tailoring courier service, built for SEG 3125, with a chatbot and a responsive layout.',
+        tech: ['React', 'JavaScript', 'CSS'],
         github: 'https://github.com/Ayprusss/PPPTAILORINGCOURIER',
         live: 'https://ppptailoringcourier.vercel.app/',
+        note: 'Drawing of a garment, a chat bubble and a parcel',
     },
 ];
 
@@ -59,39 +74,39 @@ const ProjectLinks = ({ project }) => (
     </div>
 );
 
-// The first project is given room and the rest are a list. Five equal
+// The first project is given room and the rest follow. Five equal
 // panels tell a reader that five things matter equally, which is never
-// true — ranking them is the most useful thing this section can do.
-const Projects = () => {
-    const [lead, ...rest] = projects;
+// true; ranking them is the most useful thing this section can do.
+const Projects = () => (
+    <>
+        <Section title="Projects." lead="Things I built outside of work." />
 
-    return (
-        <>
-            <Section title="Projects." />
-
-            <article className="lead-record">
-                <h3 className="lead-title">{lead.title}</h3>
-                <p className="lead-body">{lead.description}</p>
-                <p className="inline-list proj-tech">
-                    {lead.tech.map((t) => <span key={t}>{t}</span>)}
-                </p>
-                <ProjectLinks project={lead} />
-            </article>
-
-            <div className="records">
-                {rest.map((project) => (
-                    <article className="record" key={project.title}>
+        <div className="records projects" data-figures data-list>
+            {projects.map((project, i) => (
+                <article
+                    className={`record project${i === 0 ? ' lead-record' : ''}`}
+                    key={project.id}
+                    data-figure={project.id}
+                    data-title={project.title}
+                    data-note={project.note}
+                >
+                    <Halftone
+                        className="proj-figure"
+                        figure={project.id}
+                        label={project.note}
+                    />
+                    <div className="proj-text">
                         <h3 className="rec-title">{project.title}</h3>
                         <p className="rec-body">{project.description}</p>
                         <p className="inline-list proj-tech">
                             {project.tech.map((t) => <span key={t}>{t}</span>)}
                         </p>
                         <ProjectLinks project={project} />
-                    </article>
-                ))}
-            </div>
-        </>
-    );
-};
+                    </div>
+                </article>
+            ))}
+        </div>
+    </>
+);
 
 export default Projects;

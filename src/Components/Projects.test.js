@@ -14,16 +14,17 @@ describe('Projects Component', () => {
     render(<Projects />);
     expect(screen.getByText('Gladius')).toBeInTheDocument();
     expect(screen.getByText('dejavu')).toBeInTheDocument();
-    expect(screen.getByText('"PPPTAILORINGCOURIER"')).toBeInTheDocument();
+    expect(screen.getByText('PPP Tailoring Courier')).toBeInTheDocument();
+    expect(screen.getByText('Nine Vicious Detector')).toBeInTheDocument();
     expect(screen.getByText('Crux')).toBeInTheDocument();
   });
 
   test('renders project descriptions', () => {
     render(<Projects />);
-    expect(screen.getByText(/A multi-agent AI pipeline/i)).toBeInTheDocument();
-    expect(screen.getByText(/A full webstore project mocking "Vuja De"/i)).toBeInTheDocument();
-    expect(screen.getByText(/A UI-focused webstore mock built for SEG 3125/i)).toBeInTheDocument();
-    expect(screen.getByText(/A full-stack web application that serves as a comprehensive climbing map platform/i)).toBeInTheDocument();
+    expect(screen.getByText(/A multi-agent AI pipeline: three Claude Code agents/i)).toBeInTheDocument();
+    expect(screen.getByText(/A full webstore mocking "Vuja De"/i)).toBeInTheDocument();
+    expect(screen.getByText(/A UI-focused storefront for a tailoring courier service, built for SEG 3125/i)).toBeInTheDocument();
+    expect(screen.getByText(/A community map of climbing spots, seeded from OpenStreetMap/i)).toBeInTheDocument();
   });
 
   test('renders tech stacks for projects', () => {
