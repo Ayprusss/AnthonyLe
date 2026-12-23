@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════
-   Top bar, index rail, shortcut panel.
+   Top bar, section index, shortcut panel.
    ═══════════════════════════════════════════════════════════════════ */
 
 .bar {
@@ -7,22 +7,33 @@
     top: 0; left: 0; right: 0;
     z-index: 100;
     height: var(--bar-h);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s5);
-    padding: 0 var(--gutter);
     background: var(--ground);
     border-bottom: 1px solid var(--rule);
 }
 
+/* The bar keeps the page margin, so the name sits on the same left edge
+   as every heading under it. */
+.bar-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s5);
+    padding: 0 var(--page-x);
+}
+
 .bar-name {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
     font-size: var(--fs-small);
     font-weight: 600;
     color: var(--ink-max);
     text-decoration: none;
     white-space: nowrap;
 }
+
+.bar-here { display: none; }
 
 .bar-right {
     display: flex;
@@ -41,7 +52,8 @@
 }
 
 .seg-btn {
-    padding: 6px 12px;
+    min-height: 34px;
+    padding: 0 12px;
     font: inherit;
     font-size: var(--fs-micro);
     font-weight: 500;
@@ -66,8 +78,8 @@
 .seg-btn[aria-pressed="false"]:hover { background: var(--fill); }
 
 .bar-help {
-    width: 28px;
-    height: 28px;
+    width: 34px;
+    height: 34px;
     display: grid;
     place-items: center;
     font: inherit;
@@ -82,31 +94,37 @@
 
 .bar-help:hover { color: var(--ink); border-color: var(--ink); }
 
-/* ── Index rail ─────────────────────────────────────────────────────
-   Fixed rather than sticky so it never scrolls out from under the
-   reader on a long section. */
+/* ── Section index, in the bar ──────────────────────────────────────
+   Laid into the bar beside the name. Position is a 2px bar under the
+   current link; the weight never changes, so nothing shifts sideways
+   while scrolling. */
 
 .rail {
     position: fixed;
-    top: var(--bar-h);
-    left: 0;
-    width: var(--rail-w);
-    padding: var(--s8) 0 var(--s7) var(--gutter);
-    z-index: 90;
+    top: 0;
+    left: calc(var(--page-x) + 136px);
+    height: var(--bar-h);
+    z-index: 101;
+    display: flex;
+    align-items: stretch;
 }
 
-.rail-list { display: grid; gap: 2px; }
+.rail-list {
+    display: flex;
+    align-items: stretch;
+}
+
+.rail-list li { display: flex; }
 
 .rail-link {
-    display: block;
-    padding: 5px 0 5px var(--s3);
+    display: flex;
+    align-items: center;
+    padding: 0 var(--s3);
     font-size: var(--fs-small);
     color: var(--mute);
     text-decoration: none;
-    /* The marker lives on the link at all times and is simply
-       transparent when it is not the current one, so nothing shifts
-       sideways as you scroll. */
-    border-left: 2px solid transparent;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
     transition: color var(--t-state) var(--ease),
                 border-color var(--t-state) var(--ease);
 }
@@ -115,79 +133,52 @@
 
 .rail-link[aria-current="true"] {
     color: var(--ink-max);
-    font-weight: 600;
-    border-left-color: var(--ink-max);
+    border-bottom-color: var(--ink-max);
 }
 
-.rail-rule {
-    margin: var(--s5) var(--s5) var(--s5) var(--s3);
-}
-
-.rail-links {
-    display: grid;
-    gap: var(--s2);
-    padding-left: var(--s3);
-    font-size: var(--fs-small);
-}
-
-.rail-links a { color: var(--mute); }
-.rail-links a:hover { color: var(--ink); }
-
-/* ── Narrow: the rail lies down under the bar ───────────────────────
-   Same list, same order, same current-item marker moved to the
-   underside. No hamburger: six short words fit on one line and a menu
-   that has to be opened is a menu that gets ignored. */
+/* ── Narrow: the index lies at the top of the page ──────────────────
+   Same list, same order, same marker, set under the bar in the flow of
+   the page so it scrolls away instead of covering the text. The bar
+   then names the section you are in; the name returns at the top. */
 
 @media (max-width: 1039px) {
+    .bar-name-full { display: none; }
+    .bar-here { display: inline; }
+
     .rail {
+        position: absolute;
         top: var(--bar-h);
         left: 0;
         right: 0;
-        width: auto;
-        height: 44px;
-        padding: 0;
-        display: flex;
-        align-items: stretch;
-        background: var(--ground);
-        border-bottom: 1px solid var(--rule);
+        height: 48px;
+        z-index: 2;
     }
 
     .rail-list {
-        display: flex;
-        gap: 0;
-        align-items: stretch;
         overflow-x: auto;
         scrollbar-width: none;
-        padding: 0 var(--gutter);
+        padding: 0 var(--page-x);
+        /* The strip fades at its right edge when it runs past the screen,
+           which is what says it scrolls. */
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+                mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
     }
 
     .rail-list::-webkit-scrollbar { display: none; }
 
+    .rail-list li:first-child .rail-link { padding-left: 0; }
+    .rail-list li:last-child .rail-link { padding-right: 48px; }
+
     .rail-link {
-        display: flex;
-        align-items: center;
-        padding: 0 var(--s3);
-        white-space: nowrap;
-        border-left: 0;
-        border-bottom: 2px solid transparent;
+        min-height: 48px;
+        border-bottom-width: 2px;
     }
-
-    .rail-link[aria-current="true"] {
-        border-left: 0;
-        border-bottom-color: var(--ink-max);
-    }
-
-    /* The external links are already in the footer; repeating them in
-       a strip this tight would only crowd the index. */
-    .rail-rule,
-    .rail-links { display: none; }
 }
 
 @media (max-width: 640px) {
-    .bar { padding: 0 var(--s5); gap: var(--s3); }
-    .rail-list { padding: 0 var(--s5); }
-    .bar-name { font-size: var(--fs-micro); }
+    .bar-inner { gap: var(--s3); }
     .bar-help { display: none; }
+    .seg-btn { min-height: var(--tap); padding: 0 10px; }
 }
 
 /* ── Shortcut panel ─────────────────────────────────────────────────
