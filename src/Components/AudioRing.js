@@ -608,16 +608,18 @@ const AudioRing = () => {
                     </button>
                 </div>
 
-                <input
-                    type="range"
-                    className="ring-volume"
-                    aria-label="Volume"
-                    min="0"
-                    max="1"
-                    step="0.01"
-                    value={volume}
-                    onChange={(e) => setVolume(parseFloat(e.target.value))}
-                />
+                <label className="ring-volume-label">
+                    <span className="micro">Volume</span>
+                    <input
+                        type="range"
+                        className="ring-volume"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value={volume}
+                        onChange={(e) => setVolume(parseFloat(e.target.value))}
+                    />
+                </label>
             </div>
 
             {/* The playlist: a window onto the list that slides so the
