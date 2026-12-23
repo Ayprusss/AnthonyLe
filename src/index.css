@@ -7,9 +7,11 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+/* No page-wide smooth scrolling: focus has to land at once, so a
+   keyboard reader never tabs to a link that is still gliding into view.
+   The bar's links scroll smoothly on their own (Rail.js). */
 html {
     -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
 }
 
 body {
@@ -35,7 +37,7 @@ h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ol, ul {
 
 ol, ul { padding: 0; list-style: none; }
 
-img, svg { display: block; max-width: 100%; }
+img, svg, canvas { display: block; max-width: 100%; }
 
 ::selection {
     background: var(--ink);
@@ -68,11 +70,22 @@ img, svg { display: block; max-width: 100%; }
     letter-spacing: 0.01em;
 }
 
-/* Section frame — a title, an optional lead, then the content. */
+/* ── Section frame ──────────────────────────────────────────────────
+   Every section is padding, one .wrap, and inside it a heading block
+   then the content. Sections are told apart by air alone: the heading
+   already says a new one has started. */
+
 .section {
-    padding-top: var(--s2);
-    scroll-margin-top: calc(var(--bar-h) + var(--s5));
+    padding-block: var(--section-pad);
+    scroll-margin-top: var(--bar-h);
 }
+
+.wrap {
+    width: 100%;
+    max-width: var(--column);
+}
+
+.section-head { margin-bottom: var(--head-gap); }
 
 .section-title {
     font-size: var(--fs-h2);
@@ -89,26 +102,16 @@ img, svg { display: block; max-width: 100%; }
     color: var(--mute);
 }
 
-/* ── Rules ──────────────────────────────────────────────────────────
-   A rule means "one record ends and the next begins". It is never
-   decoration, so it never appears anywhere records do not. */
+/* ── Records ────────────────────────────────────────────────────────
+   Experience, Volunteering, Projects and Hobbies are all lists of the
+   same shape: a name, a qualifier, a sentence. They are set from one
+   place so they read the same way, and separated by space, not by
+   rules. A list of rules is a table pretending to be prose. */
 
-.rule {
-    border: 0;
-    border-top: 1px solid var(--rule);
+.records {
+    display: grid;
+    gap: var(--record-gap);
 }
-
-/* A list of discrete records: hairline above each, none trailing. */
-.records { margin-top: var(--s6); }
-
-.record {
-    padding: var(--s5) 0;
-    border-top: 1px solid var(--rule);
-}
-
-/* The parts of a record. Experience, Volunteering, Projects and
-   Hobbies are all lists of the same shape — a name, a qualifier, a
-   sentence — so they are set from one place and read the same way. */
 
 .rec-period { margin-bottom: var(--s2); }
 
@@ -130,24 +133,47 @@ img, svg { display: block; max-width: 100%; }
     max-width: 58ch;
 }
 
-/* One entry in a section can be given room instead of a rule, which is
-   how Projects and Hobbies say which one matters most. */
-.lead-record {
-    margin-top: var(--s7);
-    padding-bottom: var(--s7);
+/* The timeline: the date sits in its own column at the left, so the
+   order can be read straight down that edge and the names line up on
+   the second one. Experience and Volunteering share it. */
+.timeline .record {
+    display: grid;
+    grid-template-columns: var(--side) minmax(0, 1fr);
+    column-gap: var(--s6);
+    align-items: baseline;
 }
 
-.lead-title {
-    font-size: 1.75rem;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.015em;
-    color: var(--ink-max);
+.timeline .rec-period {
+    margin: 0;
+    padding-top: 0.3em;   /* the date's baseline sits level with the name's */
 }
 
-.lead-body {
-    margin-top: var(--s4);
-    max-width: 56ch;
+.timeline .rec-main { min-width: 0; }
+
+/* One entry in a list can be given room, which is how Projects and
+   Hobbies say which one matters most: more space and a larger
+   sentence, never a different heading size. */
+.lead-record .rec-body {
+    font-size: var(--fs-lead);
+    line-height: 1.45;
+    max-width: 50ch;
+}
+
+/* ── Drawings ───────────────────────────────────────────────────────
+   Projects and hobbies are drawn as halftone figures (ui/Halftone.js)
+   in the same dots as the ambient panel. They sit in the grid in a
+   fixed frame, so a page of them reads as one set. */
+
+.figure-frame {
+    margin: 0;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--fill);
+}
+
+.figure-frame canvas {
+    width: 100%;
+    height: 100%;
 }
 
 /* ── Links ──────────────────────────────────────────────────────────
@@ -160,7 +186,9 @@ a {
     text-decoration: underline;
     text-underline-offset: 0.18em;
     text-decoration-thickness: 1px;
-    transition: text-decoration-color var(--t-state) var(--ease);
+    transition: text-decoration-color var(--t-state) var(--ease),
+                text-decoration-thickness var(--t-state) var(--ease),
+                color var(--t-state) var(--ease);
 }
 
 a:hover { text-decoration-thickness: 2px; }
@@ -173,8 +201,10 @@ a:hover { text-decoration-thickness: 2px; }
 .btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: var(--s2);
-    padding: 11px 18px;
+    min-height: 40px;
+    padding: 0 18px;
     font: inherit;
     font-size: var(--fs-small);
     font-weight: 500;
@@ -205,25 +235,36 @@ a:hover { text-decoration-thickness: 2px; }
 
 .btn:disabled { opacity: 0.45; cursor: default; }
 
-/* A link that behaves like a button in a row of them, but stays a
-   link: used for Source / Live site, where the destination matters
-   more than the affordance. */
+.btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s3) var(--s3);
+}
+
+/* A row of text links (Source / Live site, the hero's profiles). The
+   destination matters more than the affordance, so they stay links. */
 .link-row {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--s4);
+    gap: var(--s1) var(--s5);
     font-size: var(--fs-small);
 }
 
+.link-row a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+}
+
 /* ── Inline lists ───────────────────────────────────────────────────
-   Technologies, tags. Separated by space and a hairline chip edge —
-   never by a middle dot, which reads as filler once there are more
-   than three of them. */
+   Technologies, tags. Separated by space alone — never by a middle
+   dot, and never by a rule under each word. */
 
 .inline-list {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--s1) var(--s3);
+    gap: var(--s1) var(--s4);
     font-size: var(--fs-small);
     color: var(--mute);
 }
@@ -250,12 +291,15 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ── Focus ──────────────────────────────────────────────────────────
    Ink on ground is the maximum contrast the palette has, so the focus
-   ring is guaranteed visible in both sessions. */
+   ring is guaranteed visible in both sessions. Anything that takes
+   focus is also scrolled clear of the fixed bar. */
 
 :focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: 3px;
 }
+
+html { scroll-padding-top: calc(var(--bar-h) + var(--s5)); }
 
 /* Skip link — visible only when it has focus. */
 .skip-link {
@@ -283,15 +327,54 @@ a:hover { text-decoration-thickness: 2px; }
     border: 0;
 }
 
+/* ── Arrival ────────────────────────────────────────────────────────
+   The first of the four motion moments, after the boot: the parts of
+   the nameplate settle into place one after another. Home adds
+   .is-arriving once, when the page is first shown; nothing else on
+   the site moves in. */
+
+@keyframes arrive {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.is-arriving .arrive {
+    animation: arrive var(--t-arrive) var(--ease) both;
+}
+
+.is-arriving .arrive:nth-child(2) { animation-delay: 90ms; }
+.is-arriving .arrive:nth-child(3) { animation-delay: 180ms; }
+.is-arriving .arrive:nth-child(4) { animation-delay: 270ms; }
+.is-arriving .arrive:nth-child(5) { animation-delay: 360ms; }
+
+/* ── Phones ─────────────────────────────────────────────────────────
+   Every control reaches a 44px target. The timeline folds: the date
+   goes back above the name, where there is room for it. */
+
+@media (max-width: 640px) {
+    .btn { min-height: var(--tap); }
+
+    .link-row a { min-height: var(--tap); }
+
+    .timeline .record {
+        display: block;
+    }
+
+    .timeline .rec-period {
+        margin-bottom: var(--s2);
+        padding-top: 0;
+    }
+}
+
 /* ── Reduced motion ─────────────────────────────────────────────────
    The boot and the inversion are skipped entirely in Home.js; this
-   catches everything else, including the smooth anchor scroll. */
+   catches everything else, including the smooth anchor scroll, and
+   leaves every arriving part where it ends. */
 
 @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
