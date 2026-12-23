@@ -24,3 +24,5 @@ yarn-error.log*
 
 # photos related to requests
 .playwright-mcp
+# taste-skill checker output
+.taste-skill
