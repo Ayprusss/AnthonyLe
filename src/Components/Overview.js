@@ -9,53 +9,74 @@ import './Overview.css';
 //
 // What follows the name differs by session, because the toggle changing
 // what he tells you about himself is the entire reason there are two
-// sessions. Same shape, same rhythm, different answer.
+// sessions. Same shape, same rhythm, different answer. The lead says
+// what he does; the facts underneath each add something the lead does
+// not, so nothing on the first screen is said twice.
+
+const PROFILES = [
+    { label: 'GitHub',   href: 'https://github.com/Ayprusss' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/anthonykhle/' },
+];
 
 const COPY = {
     professional: {
-        blurb:
-            'Fourth-year computer science student at the University of Ottawa. ',
-        availability: 'Open to new-grad software roles and summer 2027 internships.',
+        blurb: 'Software developer. I build full-stack web apps and the data tooling behind them.',
+        resume: true,
         facts: [
-            { label: 'Currently',  value: 'Studying last year of Computer Science.' },
-            { label: 'Studying',   value: 'Computer science, University of Ottawa' },
-            { label: 'Based in',   value: 'Ottawa, Canada' },
+            { label: 'Now',        value: 'Data analyst intern, Canada Revenue Agency' },
+            { label: 'Studying',   value: 'Computer science, University of Ottawa, final year' },
             { label: 'Working in', value: 'Python, TypeScript, C#, React' },
+            { label: 'Open to',    value: 'New-grad roles and summer 2027 internships' },
         ],
     },
     personal: {
-        blurb:
-            'I play video games, like hiking and exercising and am struggling to top my first V6.',
-        availability: '',
+        blurb: 'Off the clock I climb, lift, play too many games and listen to a lot of underground rap.',
+        resume: false,
         facts: [
-            { label: 'Climbing',   value: 'Trying to surpass V6' },
-            { label: 'On repeat',  value: 'Underground rap' },
-            { label: 'Based in',   value: 'Ottawa, Canada' },
-            { label: 'Also',       value: 'Hiking, gaming, fashion, the gym' },
+            { label: 'Climbing',  value: 'V5, working on a first V6' },
+            { label: 'On repeat', value: 'Underground rap' },
+            { label: 'Playing',   value: 'Elden Ring, Valorant, League of Legends' },
+            { label: 'Based in',  value: 'Ottawa, Canada' },
         ],
     },
 };
 
 const Overview = ({ theme }) => {
-    const { blurb, availability, facts } = COPY[theme] || COPY.professional;
+    const { blurb, resume, facts } = COPY[theme] || COPY.professional;
 
     return (
         <div className="overview">
-            <h1 className="overview-name">
+            <h1 className="overview-name arrive">
                 <span>Anthony</span>
                 <span>Le</span>
             </h1>
 
-            <hr className="rule overview-rule" />
+            <p className="lead overview-blurb arrive">{blurb}</p>
 
-            <p className="lead overview-blurb">{blurb}</p>
-
-            <div className="overview-cta">
-                <a className="btn btn-primary" href="#contact">Contact</a>
-                <span className="meta">{availability}</span>
+            <div className="overview-actions arrive">
+                <div className="btn-row">
+                    <a className="btn btn-primary" href="#contact">Contact</a>
+                    {resume && (
+                        <a
+                            className="btn btn-secondary"
+                            href="/Resume_Anthony_Le.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Résumé (PDF)
+                        </a>
+                    )}
+                </div>
+                <ul className="link-row overview-profiles">
+                    {PROFILES.map(({ label, href }) => (
+                        <li key={label}>
+                            <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>
+                        </li>
+                    ))}
+                </ul>
             </div>
 
-            <dl className="pairs overview-facts">
+            <dl className="pairs overview-facts arrive">
                 {facts.map(({ label, value }) => (
                     <div key={label}>
                         <dt className="pair-label">{label}</dt>

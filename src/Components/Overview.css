@@ -19,31 +19,35 @@
     margin-top: -0.06em;
 }
 
-.overview-rule {
-    margin: var(--s7) 0 var(--s6);
-}
-
+/* No rule under the name: the space is the separation. */
 .overview-blurb {
-    max-width: 48ch;
+    margin-top: var(--s7);
+    max-width: 34ch;
+    font-size: clamp(1.3125rem, 1.1rem + 0.6vw, 1.625rem);
+    line-height: 1.35;
+    color: var(--ink-max);
 }
 
-.overview-cta {
-    margin-top: var(--s7);
+/* The buttons, then the profiles under them on the same left edge. */
+.overview-actions {
+    margin-top: var(--s6);
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s4) var(--s5);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s3);
 }
 
 .overview-facts {
     margin-top: var(--s8);
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-top: var(--s6);
-    border-top: 1px solid var(--rule);
 }
 
 @media (max-width: 640px) {
     .overview-name { line-height: 0.9; }
-    .overview-rule { margin: var(--s6) 0 var(--s5); }
-    .overview-facts { grid-template-columns: 1fr; }
+    .overview-blurb { margin-top: var(--s6); }
+    .overview-facts {
+        margin-top: var(--s7);
+        grid-template-columns: 1fr;
+        gap: var(--s4);
+    }
 }
