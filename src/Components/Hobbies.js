@@ -1,8 +1,9 @@
 import React from 'react';
 import { Section } from './ui/Section';
+import Halftone from './ui/Halftone';
 import './Hobbies.css';
 
-// All six are on the page.
+// All six are on the page, each with its drawing.
 //
 // These used to live in a carousel, which meant five of the six were
 // hidden behind an arrow at any moment — a lot of interaction spent
@@ -10,40 +11,52 @@ import './Hobbies.css';
 // them. Climbing leads because it is the one he actually does most.
 const hobbies = [
     {
-        name: "Rock Climbing",
-        blurb: "Currently a V5 climber. I don't want to say I've plateaued, but every session is one step closer to admitting it.",
-        meta: { label: "Discipline", value: "Bouldering" },
+        figure: 'climbing',
+        name: 'Rock Climbing',
+        blurb: 'V6/V7 climber',
+        meta: { label: 'Discipline', value: 'Bouldering' },
+        note: 'Drawing of a climbing wall with one route picked out',
     },
     {
-        name: "Music",
-        blurb: "I love music for the genres I really enjoy, and I try to stay invested in the music I don't.",
-        meta: { label: "On repeat", value: "Underground rap" },
-        href: "https://open.spotify.com/user/22qrv4t4f3u3nxmxtgiybk6ui?si=6f49106d14154a20",
-        linkLabel: "Open playlist",
+        figure: 'music',
+        name: 'Music',
+        blurb: 'I go deep on the genres I love and try to stay curious about the ones I don’t.',
+        meta: { label: 'On repeat', value: 'Underground rap' },
+        href: 'https://open.spotify.com/user/22qrv4t4f3u3nxmxtgiybk6ui?si=6f49106d14154a20',
+        linkLabel: 'Open playlist',
+        note: 'Drawing of a record under its tonearm',
     },
     {
-        name: "Gaming",
-        blurb: "Played for far too long on my first playthrough of Elden Ring, and far too many hours in League of Legends and Valorant.",
-        meta: { label: "Genre", value: "Competitive and RPG" },
-        href: "https://steamcommunity.com/id/Ayprusss/",
-        linkLabel: "View library",
+        figure: 'gaming',
+        name: 'Gaming',
+        blurb: 'Far too long on my first Elden Ring playthrough, and far too many hours in League of Legends and Valorant.',
+        meta: { label: 'Genre', value: 'Competitive and RPG' },
+        href: 'https://steamcommunity.com/id/Ayprusss/',
+        linkLabel: 'View library',
+        note: 'Drawing of a game controller',
     },
     {
-        name: "Fashion",
-        blurb: "Pulled into it during the HYPEBEAST era. My style has moved on since, though some of the outfits along the way were questionable.",
-        meta: { label: "Leaning", value: "Archive, Japanese and Korean designers" },
-        href: "https://www.grailed.com/Ayprusss",
-        linkLabel: "View Listings",
+        figure: 'fashion',
+        name: 'Fashion',
+        blurb: 'Pulled in during the Hypebeast years. My style has moved on since, and some outfits along the way were questionable.',
+        meta: { label: 'Leaning', value: 'Archive, Japanese and Korean designers' },
+        href: 'https://www.grailed.com/Ayprusss',
+        linkLabel: 'View listings',
+        note: 'Drawing of a coat on a hanger',
     },
     {
-        name: "Exercising",
-        blurb: "I climb more than I lift these days, which I maintain is the same thing.",
-        meta: { label: "Focus", value: "Upper/lower split" },
+        figure: 'exercising',
+        name: 'Exercising',
+        blurb: 'I climb more than I lift these days, which I maintain is the same thing.',
+        meta: { label: 'Focus', value: 'Upper/lower split' },
+        note: 'Drawing of a dumbbell',
     },
     {
-        name: "Hiking",
-        blurb: "It has been a while. I want to get a lot of trips in before my back gives out.",
+        figure: 'hiking',
+        name: 'Hiking',
+        blurb: 'It has been a while. I want to get a lot of trips in before my back gives out.',
         meta: null,
+        note: 'Drawing of two mountains and a trail',
     },
 ];
 
@@ -55,22 +68,26 @@ const Detail = ({ meta }) =>
         </p>
     ) : null;
 
-const Hobbies = () => {
-    const [lead, ...rest] = hobbies;
+// A drawing in the side column, the words beside it: the same two
+// columns as the timelines, so the personal page keeps the professional
+// one's left edges.
+const Hobbies = () => (
+    <>
+        <Section title="Hobbies." lead="What I get up to away from a keyboard." />
 
-    return (
-        <>
-            <Section title="Hobbies." lead="What I get up to away from a keyboard." />
-
-            <article className="lead-record">
-                <h3 className="lead-title">{lead.name}</h3>
-                <p className="lead-body">{lead.blurb}</p>
-                <Detail meta={lead.meta} />
-            </article>
-
-            <div className="records hobbies">
-                {rest.map((hobby) => (
-                    <article className="record" key={hobby.name}>
+        <div className="records hobbies" data-list>
+            {hobbies.map((hobby, i) => (
+                <article
+                    className={`record hobby${i === 0 ? ' lead-record' : ''}`}
+                    key={hobby.name}
+                >
+                    <Halftone
+                        className="hobby-figure"
+                        figure={hobby.figure}
+                        label={hobby.note}
+                        spacing={i === 0 ? 7 : 6}
+                    />
+                    <div className="hobby-text">
                         <h3 className="rec-title">{hobby.name}</h3>
                         <p className="rec-body">{hobby.blurb}</p>
                         <Detail meta={hobby.meta} />
@@ -81,11 +98,11 @@ const Hobbies = () => {
                                 </a>
                             </p>
                         )}
-                    </article>
-                ))}
-            </div>
-        </>
-    );
-};
+                    </div>
+                </article>
+            ))}
+        </div>
+    </>
+);
 
 export default Hobbies;

@@ -35,7 +35,8 @@ describe('Hobbies Component', () => {
   test('only links out where there is somewhere to go', () => {
     render(<Hobbies />);
     const links = screen.getAllByRole('link');
-    expect(links.length).toBe(2);
+    // Playlist, game library and listings: the three with somewhere to go.
+    expect(links.length).toBe(3);
     links.forEach((link) => {
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
