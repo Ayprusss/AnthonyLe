@@ -1,22 +1,30 @@
-/* Résumé — what is in the file, then the file. */
+/* Résumé — what is on the page and the file, then the page itself
+   drawn at the column's right edge. */
 
-.resume-contents {
-    margin-top: var(--s6);
+/* Twelve columns with 40px gutters: the words take seven, the page
+   five, so the drawing ends on the column's right edge. */
+.resume-body {
     display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 40px;
+    align-items: center;
 }
 
-/* A rule above each line, none below the last: the list is a set of
-   discrete items, which is the same thing the record rule says
-   everywhere else on the page. */
-.resume-item {
-    padding: var(--s4) 0;
-    border-top: 1px solid var(--rule);
-    color: var(--ink);
-}
+.resume-text { grid-column: 1 / span 7; }
+.resume-figure { grid-column: 8 / span 5; }
 
-.resume-actions {
-    margin-top: var(--s6);
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s3);
+.resume-figure { aspect-ratio: 4 / 3; }
+
+.resume-lead { max-width: 30ch; }
+
+.resume-actions { margin-top: var(--s6); }
+
+@media (max-width: 640px) {
+    .resume-body {
+        grid-template-columns: 1fr;
+        gap: var(--s5);
+    }
+
+    .resume-text,
+    .resume-figure { grid-column: 1; }
 }
