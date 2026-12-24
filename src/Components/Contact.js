@@ -49,17 +49,18 @@ const Contact = () => {
         <>
             <Section
                 title="Contact."
-                lead="Open to new-grad roles and happy to talk about anything above."
+                lead="Open to new-grad roles and summer 2027 internships. Email is quickest."
             />
 
             {/* The address itself first. A form is a favour you ask of
                 the reader; some people would rather just have the email. */}
             <div className="contact-email">
-                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                <a className="contact-address" href={`mailto:${EMAIL}`}>{EMAIL}</a>
                 <button
                     type="button"
-                    className="contact-copy"
+                    className="btn btn-secondary contact-copy"
                     onClick={handleCopyEmail}
+                    aria-label={copied ? 'Email address copied' : 'Copy email address'}
                 >
                     {copied ? 'Copied' : 'Copy'}
                 </button>
@@ -73,6 +74,8 @@ const Contact = () => {
                         type="email"
                         name="user_email"
                         placeholder="Your Email"
+                        autoComplete="email"
+                        inputMode="email"
                         required
                         className="input"
                     />
@@ -84,6 +87,7 @@ const Contact = () => {
                         type="text"
                         name="subject"
                         placeholder="Subject"
+                        autoComplete="off"
                         required
                         className="input"
                     />
@@ -104,15 +108,21 @@ const Contact = () => {
                     {isSending ? 'Sending...' : 'Send Message'}
                 </button>
 
-                {responseMessage && (
-                    <p role="status" className={`form-message${isSuccess ? ' is-success' : ' is-error'}`}>
-                        {responseMessage}
-                    </p>
-                )}
+                {/* Always in the page, so a screen reader is already
+                    listening when the result arrives. */}
+                <p
+                    role="status"
+                    aria-live="polite"
+                    className={responseMessage
+                        ? `form-message${isSuccess ? ' is-success' : ' is-error'}`
+                        : 'form-message is-empty'}
+                >
+                    {responseMessage}
+                </p>
             </form>
 
             <footer className="footer">
-                <p className="micro">Anthony Le — Ottawa, Canada — © {new Date().getFullYear()}</p>
+                <p className="micro">© {new Date().getFullYear()} Anthony Le, Ottawa, Canada</p>
                 <ul className="footer-links">
                     <li>
                         <a href="https://github.com/Ayprusss" target="_blank" rel="noopener noreferrer">

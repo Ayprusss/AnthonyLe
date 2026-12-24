@@ -2,71 +2,59 @@
    Contact — the address, the form, the sign-off.
    ═══════════════════════════════════════════════════════════════════ */
 
+/* The address itself is the largest thing in the section: it is the
+   action most people want. */
 .contact-email {
-    margin-top: var(--s6);
-    padding: var(--s4) 0;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--s3);
-    font-size: var(--fs-lead);
+    align-items: center;
+    gap: var(--s3) var(--s5);
 }
 
-.contact-copy {
-    padding: 0;
-    font: inherit;
-    font-size: var(--fs-small);
-    background: none;
-    border: 0;
-    color: var(--mute);
-    cursor: pointer;
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
+.contact-address {
+    font-size: clamp(1.3125rem, 1rem + 1.2vw, 1.75rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink-max);
+    overflow-wrap: anywhere;
 }
-
-.contact-copy:hover { color: var(--ink); }
 
 /* ── Form ───────────────────────────────────────────────────────────
-   Inputs are a baseline with a label above it. A box drawn around
-   every field would put three more rectangles on a page whose whole
-   argument is that it does not need them. */
+   Each input is a quiet band of --fill with its label above it: a
+   ground, not a line and not a drawn box. Focus draws the ink line
+   under it, plus the ring for keyboard readers. */
 
 .contact-form {
-    margin-top: var(--s7);
+    margin-top: var(--s8);
     display: grid;
     gap: var(--s5);
-    max-width: 46rem;
 }
 
 .field { display: grid; }
 
 .input {
     width: 100%;
-    padding: var(--s2) 0;
+    min-height: var(--tap);
+    padding: 10px 14px;
     font: inherit;
     font-size: var(--fs-body);
     color: var(--ink-max);
-    background: transparent;
+    background: var(--fill);
     border: 0;
-    border-bottom: 1px solid var(--rule);
     border-radius: 0;
-    transition: border-color var(--t-state) var(--ease);
+    box-shadow: inset 0 -2px 0 transparent;
+    transition: box-shadow var(--t-state) var(--ease);
 }
 
 textarea.input { resize: vertical; line-height: var(--lh-body); }
 
 .input::placeholder { color: var(--mute); opacity: 1; }
 
-.input:hover { border-bottom-color: var(--mute); }
+.input:hover { box-shadow: inset 0 -2px 0 var(--mute); }
 
 .input:focus {
     outline: none;
-    border-bottom-color: var(--ink-max);
-    border-bottom-width: 2px;
-    padding-bottom: calc(var(--s2) - 1px);
+    box-shadow: inset 0 -2px 0 var(--ink-max);
 }
 
 /* Keyboard users still get the ring; the thickened baseline alone is
@@ -86,27 +74,43 @@ textarea.input { resize: vertical; line-height: var(--lh-body); }
     border-left: 2px solid var(--rule);
 }
 
+.form-message.is-empty { display: contents; }
 .form-message.is-success { border-left-color: var(--ink-max); color: var(--ink-max); }
 .form-message.is-error   { border-left-color: var(--mute); color: var(--mute); }
 
 /* ── Sign-off ───────────────────────────────────────────────────────
-   The page ends. It does not need a farewell. */
+   The page ends. It does not need a farewell, or a rule to say so. */
 
 .footer {
-    margin-top: var(--s9);
-    padding-top: var(--s4);
-    border-top: 1px solid var(--rule);
+    margin-top: var(--section-pad);
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--s3);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s2);
 }
 
 .footer-links {
     display: flex;
     gap: var(--s4);
-    font-size: var(--fs-micro);
+    font-size: var(--fs-small);
 }
 
-.footer-links a { color: var(--mute); }
+.footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    color: var(--mute);
+}
+
 .footer-links a:hover { color: var(--ink); }
+
+@media (max-width: 640px) {
+    .contact-address {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--tap);
+    }
+
+    .contact-form { margin-top: var(--s7); }
+    .footer-links a { min-height: var(--tap); }
+}
