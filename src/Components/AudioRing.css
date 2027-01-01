@@ -72,10 +72,19 @@
    A hairline and a square: the same baseline the form inputs use, with
    the thumb as the only solid thing on it. */
 
-.ring-volume {
+.ring-volume-label {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
     width: 80%;
-    height: 20px;
     margin: var(--s2) 0 0;
+    color: var(--mute);
+}
+
+.ring-volume {
+    flex: 1;
+    height: 20px;
+    margin: 0;
     background: transparent;
     cursor: pointer;
     -webkit-appearance: none;

@@ -1,36 +1,38 @@
-/* About — prose, a portrait, and the short answers. */
-
-.about-prose {
-    margin-top: var(--s6);
-    max-width: 58ch;
-}
+/* About — the words, with a portrait beside them on the right. */
 
 .about-detail {
-    margin-top: var(--s8);
-    padding-top: var(--s6);
-    border-top: 1px solid var(--rule);
     display: grid;
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: minmax(0, 1fr) 13rem;
     gap: var(--s7);
     align-items: start;
 }
 
 .about-portrait {
     margin: 0;
+    /* Words first, picture second: the portrait sits to the right. */
+    order: 2;
 }
 
 .about-portrait img {
     width: 100%;
+    height: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    /* The one image on the site sits in the same monochrome as
+    /* The one photograph on the site sits in the same monochrome as
        everything around it; a colour photograph here would be the only
        hue on the page and would read as an accident. */
     filter: grayscale(1) contrast(1.05);
 }
 
+.about-prose {
+    max-width: 52ch;
+    font-size: var(--fs-lead);
+    line-height: 1.45;
+}
+
 .about-facts {
-    align-content: start;
+    margin-top: var(--s7);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 @media (max-width: 640px) {
@@ -39,5 +41,7 @@
         gap: var(--s6);
     }
 
-    .about-portrait { max-width: 180px; }
+    .about-portrait { max-width: 220px; }
+    .about-prose { font-size: var(--fs-body); }
+    .about-facts { grid-template-columns: 1fr; gap: var(--s4); }
 }

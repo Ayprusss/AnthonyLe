@@ -1,19 +1,16 @@
 import React, { useEffect, useRef, useCallback } from 'react';
 import './Rail.css';
 
-// Top bar and index rail.
+// The top bar and the section index.
 //
-// The rail replaces what used to be a fixed status bar plus a fixed
-// key-legend strip along the bottom. One index, always visible, always
-// showing where you are — and the shortcuts it used to advertise
-// permanently now live behind the ? button, because a legend pinned to
-// every screen is chrome that earns its space exactly once.
-
-const LINKS = [
-    { label: 'GitHub',   href: 'https://github.com/Ayprusss' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/anthonykhle/' },
-    { label: 'Email',    href: 'mailto:anthonykhle@gmail.com' },
-];
+// One bar, fixed, on the page margin: the name, the sections, the
+// session control. On a desktop the index sits in the bar itself. Below
+// 1040px six words and the session control no longer fit on one line,
+// so the index lies at the top of the page instead and scrolls away with
+// it, and the bar says which section you are in. Tapping that label
+// brings the index back. Either way there is one bar on the screen,
+// never a second strip riding under it, and never a menu that has to be
+// opened first.
 
 const SHORTCUTS = [
     { keys: '↑ ↓', action: 'Move between sections' },
@@ -39,7 +36,6 @@ const Rail = ({ theme, items, activeId, onSwitch }) => {
     const [helpOpen, setHelpOpen] = React.useState(false);
     const helpButtonRef = useRef(null);
     const helpCloseRef = useRef(null);
-    const listRef = useRef(null);
 
     const itemsRef = useRef(items);
     itemsRef.current = items;
@@ -82,91 +78,82 @@ const Rail = ({ theme, items, activeId, onSwitch }) => {
         if (helpOpen) helpCloseRef.current?.focus();
     }, [helpOpen]);
 
-    // On the narrow layout the index is a horizontal strip; keep the
-    // section you are in inside it as the page scrolls.
-    useEffect(() => {
-        const el = listRef.current?.querySelector('[aria-current="true"]');
-        if (el && window.innerWidth < 1040) {
-            el.scrollIntoView({ block: 'nearest', inline: 'center' });
-        }
-    }, [activeId]);
-
     const onNavClick = (e, id) => {
         e.preventDefault();
         scrollToSection(id);
     };
 
+    // The name links to the top; the index lists the sections after it.
+    const sections = items.filter((i) => i.id !== 'overview');
+    const current = sections.find((i) => i.id === activeId);
+
     return (
         <>
             <header className="bar">
-                <a
-                    className="bar-name"
-                    href="#overview"
-                    onClick={(e) => onNavClick(e, 'overview')}
-                >
-                    Anthony Le
-                </a>
+                <div className="bar-inner">
+                    <a
+                        className="bar-name"
+                        href="#overview"
+                        onClick={(e) => onNavClick(e, 'overview')}
+                        aria-label={current ? `Anthony Le, back to the top` : undefined}
+                    >
+                        <span className="bar-name-full">Anthony Le</span>
+                        {/* Narrow windows only: where you are, in place of
+                            the name, once you have scrolled past the top. */}
+                        <span className="bar-here" aria-hidden="true">
+                            {current ? current.label : 'Anthony Le'}
+                        </span>
+                    </a>
 
-                <div className="bar-right">
-                    {/* Both options stay visible and the current one is
-                        filled in. A single toggle would show the state or
-                        the affordance, never both. */}
-                    <div className="seg" role="group" aria-label="Session">
+                    <div className="bar-right">
+                        {/* Both options stay visible and the current one is
+                            filled in. A single toggle would show the state or
+                            the affordance, never both. */}
+                        <div className="seg" role="group" aria-label="Session">
+                            <button
+                                type="button"
+                                className="seg-btn"
+                                aria-pressed={theme === 'professional'}
+                                onClick={() => onSwitch('professional')}
+                            >
+                                Professional
+                            </button>
+                            <button
+                                type="button"
+                                className="seg-btn"
+                                aria-pressed={theme === 'personal'}
+                                onClick={() => onSwitch('personal')}
+                            >
+                                Personal
+                            </button>
+                        </div>
+
                         <button
                             type="button"
-                            className="seg-btn"
-                            aria-pressed={theme === 'professional'}
-                            onClick={() => onSwitch('professional')}
+                            className="bar-help"
+                            ref={helpButtonRef}
+                            onClick={() => setHelpOpen(true)}
+                            aria-label="Keyboard shortcuts"
                         >
-                            Professional
-                        </button>
-                        <button
-                            type="button"
-                            className="seg-btn"
-                            aria-pressed={theme === 'personal'}
-                            onClick={() => onSwitch('personal')}
-                        >
-                            Personal
+                            ?
                         </button>
                     </div>
-
-                    <button
-                        type="button"
-                        className="bar-help"
-                        ref={helpButtonRef}
-                        onClick={() => setHelpOpen(true)}
-                        aria-label="Keyboard shortcuts"
-                    >
-                        ?
-                    </button>
                 </div>
             </header>
 
+            {/* A sibling of the bar rather than inside it: on a desktop
+                CSS lays it into the bar, and on a narrow window it has to
+                scroll away with the page, which a child of a fixed
+                element cannot do. */}
             <nav className="rail" aria-label="Sections">
-                <ul className="rail-list" ref={listRef}>
-                    {items.map(({ id, label }) => (
+                <ul className="rail-list">
+                    {sections.map(({ id, label }) => (
                         <li key={id}>
                             <a
                                 href={`#${id}`}
                                 className="rail-link"
                                 aria-current={id === activeId ? 'true' : undefined}
                                 onClick={(e) => onNavClick(e, id)}
-                            >
-                                {label}
-                            </a>
-                        </li>
-                    ))}
-                </ul>
-
-                <hr className="rule rail-rule" />
-
-                <ul className="rail-links">
-                    {LINKS.map(({ label, href }) => (
-                        <li key={label}>
-                            <a
-                                href={href}
-                                target={href.startsWith('http') ? '_blank' : undefined}
-                                rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                             >
                                 {label}
                             </a>

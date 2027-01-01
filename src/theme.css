@@ -55,31 +55,49 @@
     --fs-body:  1.0625rem;  /* 17px   — running prose */
     --fs-lead:  1.3125rem;  /* 21px   — section lead-ins, h3 */
     --fs-h2:    2.125rem;   /* 34px   — section titles */
-    --fs-h1:    clamp(3.5rem, 10vw, 8.25rem);
+    /* The name has to fit two lines at 320px and still be the loudest
+       thing on a desktop, so it scales with the window all the way down,
+       and it stops where "ANTHONY" fills the column exactly. */
+    --fs-h1:    clamp(2.5rem, 12.6vw - 0.5rem, 7.6rem);
 
     --lh-tight: 1.15;
     --lh-body:  1.6;
 
     /* ── Space ──────────────────────────────────────────────────────
-       A 4px base. Sections are separated by --s9, records by --s5. */
+       A 4px base. Sections and records take their air from the rhythm
+       tokens under Frame. */
     --s1: 4px;   --s2: 8px;   --s3: 12px;  --s4: 16px;
     --s5: 24px;  --s6: 32px;  --s7: 48px;  --s8: 72px;
     --s9: 112px;
 
     /* ── Frame ──────────────────────────────────────────────────────
-       The measure is the spine of the page: one column, ragged right,
-       never wider than a comfortable line. */
+       One page margin, used by the bar and every section alike, so the
+       name in the bar, the headings and the body share one left edge.
+       The column is capped; the rest of a wide window belongs to the
+       ambient panel. */
     --measure:  66ch;
-    --bar-h:    56px;   /* top bar */
-    --rail-w:   200px;  /* index rail */
+    --page-x:   clamp(20px, 5.5vw, 80px);
+    --column:   46rem;   /* 736px: a 10rem side column plus a 58ch line */
+    --side:     11.5rem; /* the date / label column: fits the longest period on one line */
+    --bar-h:    60px;    /* top bar */
     --gutter:   40px;
 
+    /* Section rhythm. Air is what separates sections and the records
+       inside them, so it is generous: 104px a side at 1440, 64 on a
+       phone. */
+    --section-pad: clamp(64px, 7.3vw, 112px);
+    --head-gap:    clamp(40px, 3.9vw, 56px);
+    --record-gap:  clamp(32px, 3.4vw, 48px);
+    --tap:         44px;
+
     /* ── Motion ─────────────────────────────────────────────────────
-       Three moments on the whole site: the boot, the session
-       inversion, and state feedback. Nothing animates on scroll. */
+       Four moments on the whole site: the arrival (the boot, then the
+       nameplate settling), the session inversion, state feedback, and
+       the ambient panel. Text never animates on scroll. */
     --t-swap:   320ms;
     --t-state:  140ms;
     --ease:     cubic-bezier(0.2, 0, 0, 1);
+    --t-arrive: 720ms;
 }
 
 /* ── Personal: after hours ──────────────────────────────────────────

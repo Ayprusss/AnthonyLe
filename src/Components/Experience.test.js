@@ -30,8 +30,8 @@ describe('Experience Component', () => {
     expect(screen.getByText(/Software Engineering Intern/i)).toBeInTheDocument();
 
     // Check for periods
-    expect(screen.getByText(/September 2025 - April 2026/i)).toBeInTheDocument();
-    expect(screen.getByText(/January 2025 - April 2025/i)).toBeInTheDocument();
-    expect(screen.getByText(/September 2023 - August 2024/i)).toBeInTheDocument();
+    expect(screen.getByText(/September 2025 – April 2026/i)).toBeInTheDocument();
+    expect(screen.getByText(/January 2025 – April 2025/i)).toBeInTheDocument();
+    expect(screen.getByText(/September 2023 – August 2024/i)).toBeInTheDocument();
   });
 });

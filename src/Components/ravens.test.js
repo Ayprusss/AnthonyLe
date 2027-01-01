@@ -163,7 +163,10 @@ describe('the flock', () => {
   });
 
   it('beats the wings', () => {
-    const { flock, raven } = lone();
+    // Seeded to start between soars: a soaring raven holds its wings still,
+    // and a random seed could spend the whole run in one.
+    const { flock, raven } = lone({ seed: Math.PI });
+    flock.time = 0;
     const seen = new Set();
     for (let i = 0; i < 240; i++) {
       stepFlock(flock, 1 / 60);

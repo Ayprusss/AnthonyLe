@@ -56,17 +56,40 @@ const shouldBoot = () => {
     return canAnimate();
 };
 
+// A link can name its session (?session=personal), so the personal side
+// can be shared directly. Otherwise the last session this browser saw.
+const initialTheme = () => {
+    try {
+        const asked = new URLSearchParams(window.location.search).get('session');
+        if (asked === 'personal' || asked === 'professional') return asked;
+    } catch (_) {}
+    try {
+        return localStorage.getItem('site-theme') === 'personal' ? 'personal' : 'professional';
+    } catch (_) {
+        return 'professional';
+    }
+};
+
+// The section that carries the page's one held moment: on a desktop the
+// ambient panel draws each project as it is read.
+const SIGNATURE = 'projects';
+
 const Home = () => {
-    const [theme, setTheme] = useState(() => {
-        try {
-            return localStorage.getItem('site-theme') === 'personal' ? 'personal' : 'professional';
-        } catch (_) {
-            return 'professional';
-        }
-    });
+    const [theme, setTheme] = useState(initialTheme);
 
     const [booting, setBooting] = useState(shouldBoot);
     const [activeId, setActiveId] = useState('overview');
+
+    // The nameplate settles in once, when the page is first shown: right
+    // after the boot hands off, or on load when the boot has already run
+    // this session. It is one moment, not a reveal per section.
+    const [arriving, setArriving] = useState(false);
+    useEffect(() => {
+        if (booting || !canAnimate()) return undefined;
+        setArriving(true);
+        const t = setTimeout(() => setArriving(false), 1400);
+        return () => clearTimeout(t);
+    }, [booting]);
 
     // The session swap is a single wipe of the incoming ground colour
     // travelling across the page. It is mounted only while it runs: when
@@ -128,7 +151,9 @@ const Home = () => {
         const measure = () => {
             queued = false;
             const ids = ['overview', ...sections.map((s) => s.id), 'contact'];
-            const line = 96; // just below the top bar
+            // A third of the way down: sections open with a band of air,
+            // so a section counts once its heading is well into view.
+            const line = Math.round(window.innerHeight * 0.33);
 
             // At the very bottom the last section may never reach the
             // line, so the end of the page always means the last entry.
@@ -171,18 +196,32 @@ const Home = () => {
             />
 
             <main id="main" className="content">
-                <section id="overview" className="section">
-                    <Overview theme={theme} />
+                <section
+                    id="overview"
+                    className={`section section-overview${arriving ? ' is-arriving' : ''}`}
+                >
+                    <div className="wrap">
+                        <Overview theme={theme} />
+                    </div>
                 </section>
 
                 {sections.map(({ id, Component }) => (
-                    <section id={id} className="section" key={`${theme}-${id}`}>
-                        <Component />
+                    <section
+                        id={id}
+                        className="section"
+                        key={`${theme}-${id}`}
+                        {...(id === SIGNATURE ? { 'data-signature': '', 'data-own': '' } : {})}
+                    >
+                        <div className="wrap">
+                            <Component />
+                        </div>
                     </section>
                 ))}
 
                 <section id="contact" className="section">
-                    <Contact />
+                    <div className="wrap">
+                        <Contact />
+                    </div>
                 </section>
             </main>
 

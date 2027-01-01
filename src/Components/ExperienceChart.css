@@ -1,0 +1,30 @@
+/* The internships on a time axis: dots for the roles, hairlines for the
+   years. The year lines are the chart's grid, not dividers between
+   records, so they stay faint. */
+
+.exp-chart {
+    width: 100%;
+    margin-bottom: var(--head-gap);
+}
+
+.exp-chart svg { display: block; overflow: visible; }
+
+.exp-chart-run circle { fill: var(--ink-max); }
+
+.exp-chart-label {
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    fill: var(--ink-max);
+}
+
+.exp-chart-year line {
+    stroke: var(--rule);
+    stroke-width: 1;
+}
+
+.exp-chart-year text {
+    font-family: var(--font);
+    font-size: 12px;
+    fill: var(--mute);
+}

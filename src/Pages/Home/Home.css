@@ -1,24 +1,24 @@
 /* ═══════════════════════════════════════════════════════════════════
    The frame.
 
-   A slim bar across the top, a sticky index down the left, one column
-   of content beside it. Nothing is fixed to the bottom of the window
-   and nothing floats over the text.
+   One bar across the top, one column of content under it starting on
+   the page margin, and on a wide window the ambient panel filling the
+   rest. Nothing is fixed to the bottom of the window and nothing
+   floats over the text.
    ═══════════════════════════════════════════════════════════════════ */
 
 .content {
-    /* The rail is fixed, so the column is inset by its width rather
-       than sharing a grid with it — that keeps the measure identical
-       whether or not the rail is on screen. */
-    margin-left: calc(var(--rail-w) + var(--gutter));
-    padding: calc(var(--bar-h) + var(--s8)) var(--gutter) var(--s9);
-    max-width: calc(var(--measure) + var(--gutter) * 2);
+    /* The column and its margins. The ambient panel starts where this
+       box ends (Ambient.js measures it), so the column's cap is also
+       the panel's left edge. */
+    max-width: calc(var(--column) + var(--page-x) * 2);
+    padding: 0 var(--page-x) var(--s8);
 }
 
-/* Sections are separated by space alone. There is no divider between
-   them: the title already says a new one has started. */
-.content > .section + .section {
-    margin-top: var(--s9);
+/* The overview starts at the very top of the page, under the bar: its
+   top padding is the bar's clearance plus the ordinary section air. */
+.section-overview {
+    padding-top: calc(var(--bar-h) + var(--section-pad) * 0.75);
 }
 
 /* ── The session wipe ───────────────────────────────────────────────
@@ -42,27 +42,14 @@
     to   { transform: scaleX(1); }
 }
 
-/* ── Below the rail breakpoint ──────────────────────────────────────
-   The rail turns into a horizontal strip under the bar (see Rail.css),
-   so the column reclaims the full width and gains the strip's height. */
+/* ── Below the bar breakpoint ───────────────────────────────────────
+   The section index leaves the bar and sits at the top of the page
+   instead (see Rail.css), scrolling away with it; the column makes
+   room for it. */
 
 @media (max-width: 1039px) {
-    .content {
-        margin-left: 0;
-        padding-top: calc(var(--bar-h) + 44px + var(--s7));
-        max-width: calc(var(--measure) + var(--gutter) * 2);
-    }
-}
-
-@media (max-width: 640px) {
-    .content {
-        padding-left: var(--s5);
-        padding-right: var(--s5);
-        padding-bottom: var(--s8);
-    }
-
-    .content > .section + .section {
-        margin-top: var(--s8);
+    .section-overview {
+        padding-top: calc(var(--bar-h) + 48px + var(--section-pad) * 0.75);
     }
 }
 

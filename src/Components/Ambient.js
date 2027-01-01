@@ -1,21 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import './Ambient.css';
-import RavenFlock from './RavenFlock';
+import WorkField from './WorkField';
 import AudioRing from './AudioRing';
 
 // The right-hand side of the page.
 //
 // The column is flush left and capped at a comfortable measure, which
 // on a desktop monitor leaves most of the window empty. This fills that
-// space with one quiet visual per session — ravens in ASCII on the
-// professional side, the song on the personal side — and nothing on a
-// phone or a narrow window, where there is no space to fill and the
-// canvas would only cost battery.
+// space with one visual per session — a halftone screen that draws the
+// projects on the professional side, the song on the personal side —
+// and nothing on a phone or a narrow window, where the projects carry
+// their drawings inline instead and the canvas would only cost battery.
 //
 // The gate is in script rather than CSS on purpose: a panel hidden with
 // display:none still mounts its canvas and still fetches its audio.
 
-const DESKTOP = '(min-width: 1040px) and (hover: hover)';
+// The same query hides the inline project drawings in Projects.css, so
+// a project is drawn in exactly one place at any width.
+const DESKTOP = '(min-width: 1200px) and (hover: hover)';
 const MIN_ROOM = 300;  // below this the visual would be a postage stamp
 
 const useMediaQuery = (query) => {
@@ -99,11 +101,11 @@ const Ambient = ({ theme }) => {
     return (
         <div className="ambient" style={{ left: frame.left }}>
             {/* The ring is round and centred, so it clears the name's
-                corner on its own; the ravens cross the whole panel and
-                have to be told where to fade out. */}
+                corner on its own; the wave fills the panel and has to be
+                told where to thin out. */}
             {theme === 'personal'
                 ? <AudioRing />
-                : <RavenFlock clearX={frame.clearX} clearY={frame.clearY} />}
+                : <WorkField clearX={frame.clearX} clearY={frame.clearY} />}
         </div>
     );
 };
