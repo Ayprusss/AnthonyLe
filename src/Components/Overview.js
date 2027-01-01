@@ -33,7 +33,7 @@ const COPY = {
         blurb: 'Off the clock I climb, lift, play too many games and listen to a lot of underground rap.',
         resume: false,
         facts: [
-            { label: 'Climbing',  value: 'V5, working on a first V6' },
+            { label: 'Climbing',  value: 'V6, working on a first V7' },
             { label: 'On repeat', value: 'Underground rap' },
             { label: 'Playing',   value: 'Elden Ring, Valorant, League of Legends' },
             { label: 'Based in',  value: 'Ottawa, Canada' },

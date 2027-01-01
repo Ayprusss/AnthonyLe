@@ -1,0 +1,22 @@
+/* ═══════════════════════════════════════════════════════════════════
+   The ravens.
+
+   Two stacked canvases filling the ambient panel (sized by the
+   `.ambient canvas` rule). The field clips them: a CSS blur paints
+   past its element's box, and without the clip the foreground birds
+   would smear over the edge of the column.
+   ═══════════════════════════════════════════════════════════════════ */
+
+.raven-field {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+/* The foreground blur. These birds are drawn as solid cells and put
+   out of focus here; held well back, because a soft grey shape beside
+   the text should register as depth, not as a second subject. */
+.raven-bokeh {
+    filter: blur(10px);
+    opacity: 0.32;
+}

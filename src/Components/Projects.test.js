@@ -42,13 +42,13 @@ describe('Projects Component', () => {
     render(<Projects />);
     const links = screen.getAllByRole('link');
 
-    // 5 source links + 1 live site. dejavu's live deployment was
-    // removed in 3fd5c3a; the expectation had never been updated.
-    expect(links.length).toBe(6);
+    // 5 source links + 2 live sites (dejavu and PPP Tailoring Courier).
+    expect(links.length).toBe(7);
 
     const expectedUrls = [
         'https://github.com/Ayprusss/Gladius',
         'https://github.com/Ayprusss/dejavu',
+        'https://dejavu-seven.vercel.app/',
         'https://github.com/Ayprusss/PPPTAILORINGCOURIER',
         'https://ppptailoringcourier.vercel.app/',
         'https://github.com/Ayprusss/crux',

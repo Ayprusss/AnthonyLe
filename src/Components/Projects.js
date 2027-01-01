@@ -33,6 +33,7 @@ export const projects = [
             'A full webstore mocking "Vuja De": checkout through Stripe, and deploys that roll themselves back on a failed smoke test.',
         tech: ['Vite.js', 'Express', 'Supabase', 'Stripe'],
         github: 'https://github.com/Ayprusss/dejavu',
+        live: 'https://dejavu-seven.vercel.app/',
         note: 'Drawing of a storefront with a grid of six products',
     },
     {
